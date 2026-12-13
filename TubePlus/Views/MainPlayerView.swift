@@ -1,4 +1,7 @@
 import SwiftUI
+#if DEBUG
+import WebKit
+#endif
 
 /// Primary player container styled in Minimalist Swiss Light (warm off-white #F8F8F6, 1px hairlines, #E11D48 scarlet accent).
 struct MainPlayerView: View {
@@ -56,6 +59,54 @@ struct MainPlayerView: View {
         .sheet(isPresented: $viewModel.showingSaveToPlaylist) {
             SaveToPlaylistSheet(viewModel: viewModel)
         }
+        #if DEBUG
+        .task {
+            let args = ProcessInfo.processInfo.arguments
+            if args.contains("-demoPlaylists") || args.contains("-demoSaveSheet") {
+                if viewModel.playlistStore.playlists.isEmpty {
+                    let p1 = viewModel.playlistStore.createPlaylist(name: "Lofi & Focus")
+                    let p2 = viewModel.playlistStore.createPlaylist(name: "Swift & iOS Dev")
+                    _ = viewModel.playlistStore.createPlaylist(name: "Documentales 4K")
+                    if let p1 {
+                        viewModel.playlistStore.addVideo(SavedVideo(id: "jfKfPfyJRdk", title: "lofi hip hop radio - beats to relax/study to"), to: p1.id)
+                        viewModel.playlistStore.addVideo(SavedVideo(id: "4xDzrJKXOOY", title: "synthwave radio - chill synth / retro beats"), to: p1.id)
+                    }
+                    if let p2 {
+                        viewModel.playlistStore.addVideo(SavedVideo(id: "aqz-KE-bpKQ", title: "Big Buck Bunny 60fps 4K - Blender Open Movie"), to: p2.id)
+                    }
+                }
+                if args.contains("-demoPlaylists") {
+                    showingPlaylists = true
+                } else {
+                    viewModel.currentVideoID = "aqz-KE-bpKQ"
+                    viewModel.pageTitle = "Big Buck Bunny 60fps 4K - Blender Open Movie"
+                    viewModel.statusBannerText = "Skipped sponsor (12s)"
+                    viewModel.showingSaveToPlaylist = true
+                }
+            } else if args.contains("-demoSettings") {
+                viewModel.blockedAdsCount = 14
+                viewModel.skippedSegmentsCount = 6
+                showingSettings = true
+            } else if args.contains("-demoVideo") || args.contains("-demoHome") {
+                if let cookie = HTTPCookie(properties: [
+                    .domain: ".youtube.com",
+                    .path: "/",
+                    .name: "SOCS",
+                    .value: "CAISNQgDEitib3FfaWRlbnRpdHlfZnJvbnRlbmRfdWlzZXJ2ZXJfMjAyMzA4MjkuMDdfUDEaAmVzGgYIgOu_pwY",
+                    .secure: "TRUE"
+                ]) {
+                    await WKWebsiteDataStore.default().httpCookieStore.setCookie(cookie)
+                }
+                try? await Task.sleep(for: .milliseconds(400))
+                if args.contains("-demoVideo"),
+                   let demoURL = URL(string: "tubeplus://watch?v=aqz-KE-bpKQ") {
+                    viewModel.openExternalURL(demoURL)
+                } else {
+                    viewModel.reload()
+                }
+            }
+        }
+        #endif
     }
 
     private var loadingBar: some View {
