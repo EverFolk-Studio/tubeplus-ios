@@ -295,7 +295,7 @@ struct SettingsView: View {
                     LabeledContent("Contact", value: "contact@everfolkstudio.es")
                 }
                 Link(destination: contactURL) {
-                    LabeledContent("DMCA", value: "contact@everfolkstudio.es")
+                    LabeledContent("DMCA", value: "copyright@everfolkstudio.es")
                 }
             }
         }

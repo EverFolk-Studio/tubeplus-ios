@@ -19,4 +19,4 @@ User preferences (ad-block toggles, SponsorBlock categories, UI preferences) are
 - **Contact Email:** [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es)
 
 ## DMCA & Copyright
-If you believe any content or metadata requires a copyright or DMCA notice, please contact us at [contact@everfolkstudio.es](mailto:contact@everfolkstudio.es).
+If you believe any content or metadata requires a copyright or DMCA notice, please contact us at [copyright@everfolkstudio.es](mailto:copyright@everfolkstudio.es).
