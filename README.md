@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="https://raw.githubusercontent.com/EverFolk-Studio/tubeplus-ios/main/assets/banner.png" alt="tubeplus-ios" width="100%" />
+</div>
+
+<div align="center">
   <img src="assets/icon.png" alt="TubePlus Icon" width="110" style="border-radius: 24px;" />
   <h1>TubePlus</h1>
   <p><strong>Native SwiftUI + WebKit iOS YouTube client with dual-layer ad blocking, SponsorBlock, automatic Picture-in-Picture, background audio, and persistent Google Sign-In.</strong></p>
