@@ -4,13 +4,20 @@ import SwiftUI
 struct PlaylistsView: View {
     @Bindable var viewModel: PlayerViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showingNewPlaylistAlert = false
     @State private var newPlaylistName = ""
 
-    private let columns = [
-        GridItem(.flexible(), spacing: 14),
-        GridItem(.flexible(), spacing: 14)
-    ]
+    private var columns: [GridItem] {
+        if dynamicTypeSize.isAccessibilitySize {
+            [GridItem(.flexible())]
+        } else {
+            [
+                GridItem(.flexible(), spacing: 14),
+                GridItem(.flexible(), spacing: 14)
+            ]
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -117,7 +124,8 @@ private struct PlaylistSwissCard: View {
                 Text(playlist.name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(TubeTheme.swissInk)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
                 Text(playlist.videos.count == 1 ? "1 video" : "\(playlist.videos.count) videos")
                     .font(.caption)
                     .foregroundStyle(TubeTheme.swissMuted)
